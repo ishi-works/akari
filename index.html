@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>灯をとりもどせ｜はさんで返す詰めパズル</title>
+<meta name="description" content="夜の村を鴉から取り戻す、リバーシの「はさんで返す」だけで解く詰めパズル。1問30秒、全16面。スマホのブラウザですぐ遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="灯をとりもどせ">
+<meta property="og:description" content="鴉をはさんで返し、村の灯を取り戻す詰めパズル。欲張った一手ほど罠になる。全16面。">
+<meta property="og:url" content="https://ishiworks.net/akari/">
+<meta property="og:image" content="https://ishiworks.net/akari/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1220">
+<link rel="canonical" href="https://ishiworks.net/akari/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){try{var k="iw_notrack",q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem(k,"1");if(/[?&]notrack=0/.test(q))localStorage.removeItem(k);if(location.hostname!=="ishiworks.net"||localStorage.getItem(k)==="1")window["ga-disable-G-WRWCQLC3NX"]=true}catch(e){}})();gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
+<style>
+:root{--night:#0d1220;--night2:#18203a;--ink:#e9e1cf;--muted:#9a937f;--gold:#d8b46a;--gold2:#f4dc9c;--ivory:#f3ead7;--lac:#16151c;--board:#1c2a2a;--cell:#22332f;--bad:#c8564b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#24304f 0%,var(--night2) 35%,var(--night) 75%);display:flex;justify-content:center;overflow-x:hidden;user-select:none}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.app{width:100%;max-width:440px;min-height:100%;padding:16px 16px 28px;display:flex;flex-direction:column;gap:12px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stage{font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.stage b{font-size:20px;letter-spacing:.05em;margin-left:4px}
+.coins{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;color:var(--gold2)}
+.coin{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff4c8,var(--gold) 55%,#8f6b28);display:inline-block}
+.village{display:flex;gap:6px;align-items:center;justify-content:space-between;border-top:1px solid rgba(216,180,106,.25);border-bottom:1px solid rgba(216,180,106,.25);padding:8px 2px}
+.village .lbl{font-size:11px;letter-spacing:.2em;color:var(--muted);white-space:nowrap}
+.slots{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+.slot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(216,180,106,.35)}
+.slot.on{border-color:var(--gold);background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));box-shadow:0 0 12px rgba(244,220,156,.5);animation:join .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes join{0%{transform:scale(0)}100%{transform:scale(1)}}
+.talk{display:flex;gap:12px;align-items:center;min-height:56px}
+.crest{flex:0 0 50px;height:50px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:24px;color:var(--gold2);background:rgba(216,180,106,.08)}
+.crest.crow{border-color:#6c6780;color:#c9c3dc;background:rgba(0,0,0,.3)}
+.line{flex:1;font-size:15px;line-height:1.65}
+.line .nm{display:block;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.goal{text-align:center;font-size:14px;letter-spacing:.05em;padding:9px;border:1px solid rgba(216,180,106,.45);border-radius:4px;background:rgba(216,180,106,.06)}
+.goal b{color:var(--gold2);font-size:16px}
+.boardwrap{position:relative;align-self:center;margin-top:6px}
+.board{display:grid;grid-template-columns:repeat(var(--n),var(--cs));gap:4px;padding:10px;background:linear-gradient(160deg,#233533,#141f1f);border-radius:6px;border:1px solid rgba(216,180,106,.35);box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 0 0 4px rgba(0,0,0,.25)}
+.cell{width:var(--cs);height:var(--cs);border-radius:3px;background:var(--cell);position:relative;perspective:500px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.cell.hint{animation:hint 1.1s ease-in-out infinite}
+@keyframes hint{0%,100%{box-shadow:inset 0 0 0 1px rgba(244,220,156,.2)}50%{box-shadow:inset 0 0 0 2px var(--gold2),0 0 14px rgba(244,220,156,.6)}}
+.cell.no{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.disc{position:absolute;inset:9%;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.4,1.5,.5,1)}
+.disc.x{transform:rotateY(180deg)}
+.disc.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:.2}100%{transform:scale(1);opacity:1}}
+.side{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.side.o{background:radial-gradient(circle at 34% 28%,#fffaf0,var(--ivory) 40%,#cbbd9c 100%);box-shadow:inset 0 0 0 2px var(--gold),inset 0 -3px 6px rgba(0,0,0,.25),0 3px 6px rgba(0,0,0,.4)}
+.side.x{background:radial-gradient(circle at 34% 28%,#4a4756,#1f1d27 45%,#0b0a10 100%);transform:rotateY(180deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -3px 6px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.5)}
+.side svg{width:56%;height:56%}
+.float{position:fixed;pointer-events:none;font-weight:700;font-size:15px;color:var(--gold2);text-shadow:0 0 8px rgba(244,220,156,.7);animation:up .9s ease-out forwards;z-index:5;white-space:nowrap}
+@keyframes up{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1;transform:translate(-50%,-8px)}100%{opacity:0;transform:translate(-50%,-40px)}}
+.combo{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);font-size:28px;color:var(--gold2);text-shadow:0 0 18px rgba(244,220,156,.8);pointer-events:none;opacity:0;white-space:nowrap;letter-spacing:.05em}
+.combo.on{animation:combo .45s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes combo{0%{opacity:0;transform:translate(-50%,-100%) scale(.5)}100%{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+.btns{display:flex;gap:10px;justify-content:center}
+button{font:inherit;font-size:14px;letter-spacing:.1em;border:1px solid rgba(216,180,106,.5);border-radius:4px;padding:9px 18px;background:transparent;color:var(--ink);cursor:pointer}
+button:active{background:rgba(216,180,106,.12)}
+button.main{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--night);border:0;font-size:16px;font-weight:700;padding:12px 34px;box-shadow:0 0 20px rgba(216,180,106,.35)}
+.ov{position:fixed;inset:0;background:rgba(6,8,16,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.ov.on{display:flex}
+.panel{background:linear-gradient(180deg,#1b2238,#10152a);border:1px solid rgba(216,180,106,.45);border-radius:6px;padding:26px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.6);animation:rise .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.panel h1,.panel h2{margin:0 0 6px;color:var(--gold2);font-weight:600;letter-spacing:.12em}
+.panel h1{font-size:30px;line-height:1.35}
+.panel h2{font-size:26px}
+.panel p{margin:10px 0 18px;font-size:15px;line-height:1.8}
+.panel .sub{font-size:12px;letter-spacing:.3em;color:var(--muted)}
+.bigcrest{width:84px;height:84px;margin:12px auto;border-radius:50%;display:grid;place-items:center;font-size:40px;color:var(--night);background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));box-shadow:0 0 30px rgba(244,220,156,.5)}
+.stars{font-size:22px;letter-spacing:8px;color:var(--gold2)}
+.stars .off{color:rgba(216,180,106,.25)}
+.crowlaugh{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:15;pointer-events:none;display:none;flex-direction:column;align-items:center;gap:10px}
+.crowlaugh.on{display:flex;animation:laugh .9s ease-out}
+.crowlaugh .cf{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:44px;color:#d9d3ea;background:radial-gradient(circle at 34% 28%,#4a4756,#1f1d27 45%,#0b0a10);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.6)}
+.crowlaugh .t{font-size:20px;letter-spacing:.2em;color:#d9d3ea;text-shadow:0 2px 8px #000}
+@keyframes laugh{0%{opacity:0;transform:translate(-50%,-40%) scale(.7)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+/* 灯がともるほど夜が明ける */
+.dawn{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 2.4s ease;background:linear-gradient(180deg,#2a3a63 0%,#6a5a7e 38%,#c98a6a 72%,#e9b27a 100%)}
+.stars-bg{position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity 2.4s ease;background-image:radial-gradient(1px 1px at 12% 8%,#fff8,transparent),radial-gradient(1px 1px at 33% 15%,#fff6,transparent),radial-gradient(1.5px 1.5px at 58% 6%,#fff9,transparent),radial-gradient(1px 1px at 77% 18%,#fff6,transparent),radial-gradient(1px 1px at 90% 4%,#fff8,transparent),radial-gradient(1px 1px at 22% 26%,#fff5,transparent),radial-gradient(1.5px 1.5px at 68% 28%,#fff7,transparent)}
+.app{z-index:1}
+.chap{font-size:12px;letter-spacing:.3em;color:var(--gold);margin-top:14px}
+.sel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+.sel button{padding:0;aspect-ratio:1;border-radius:50%;font-size:20px;letter-spacing:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.sel button small{font-size:9px;letter-spacing:1px;color:var(--gold2);font-family:system-ui}
+.sel button.done{background:radial-gradient(circle at 35% 30%,rgba(244,220,156,.3),rgba(216,180,106,.12));border-color:var(--gold)}
+.sel button:disabled{opacity:.3;cursor:default}
+.moves{font-size:12px;letter-spacing:.2em;text-align:center;color:var(--muted);min-height:16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="stage serif" id="stageLbl"></div><div class="coins"><span class="coin"></span><span id="coinN">0</span></div></div>
+  <div class="village"><span class="lbl">取り戻した灯</span><div class="slots" id="slots"></div></div>
+  <div class="talk"><div class="crest serif" id="who"></div><div class="line" id="say"></div></div>
+  <div class="goal" id="goal"></div>
+  <div class="boardwrap"><div class="combo serif" id="combo"></div><div class="board" id="board"></div></div>
+  <div class="moves" id="moves"></div>
+  <div class="btns"><button id="hintBtn">ヒント</button><button id="resetBtn">やりなおす</button><button id="selBtn">面をえらぶ</button></div>
+</div>
+
+<div class="ov on" id="titleOv"><div class="panel">
+  <div class="sub">第一章</div>
+  <h1 class="serif">灯を<br>とりもどせ</h1>
+  <p>夜ごと鴉が、<br>村の灯をひとつずつ奪っていく。<br>鴉を<b style="color:var(--gold2)">はさんで</b>返し、灯を取り戻せ。</p>
+  <button class="main" id="startBtn">はじめる</button>
+  <div style="margin-top:12px"><button id="titleSel" hidden>面をえらぶ</button></div>
+</div></div>
+
+<div class="ov" id="clearOv"><div class="panel">
+  <div class="sub">CLEAR</div>
+  <div class="bigcrest serif" id="saved"></div>
+  <div class="stars" id="stars"></div>
+  <p id="clearTxt"></p>
+  <button class="main" id="nextBtn">つぎへ</button>
+</div></div>
+
+<div class="ov" id="endOv"><div class="panel">
+  <div class="sub">第一章 完</div>
+  <h2 class="serif">夜が明けた</h2>
+  <div class="serif" id="endAll" style="font-size:22px;letter-spacing:.35em;color:var(--gold2);margin:14px 0"></div>
+  <p id="endTxt"></p>
+  <div class="chap">次章予告</div><p style="font-size:14px;margin-top:6px">鴉の長は、森の奥へ逃げこんだ。<br>そこには、蛇が待つという。<br><span style="font-size:12px;color:var(--muted)">（試作はここまで）</span></p>
+  <button class="main" id="againBtn">面をえらぶ</button>
+</div></div>
+
+<div class="ov" id="selOv"><div class="panel">
+  <div class="sub">面をえらぶ</div>
+  <div class="sel" id="selG"></div>
+  <button id="selClose">とじる</button>
+</div></div>
+
+<div class="crowlaugh" id="laugh"><div class="cf serif">鴉</div><div class="t serif">カァ……カカカ</div></div>
+<div class="stars-bg" id="starsBg"></div><div class="dawn" id="dawn"></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* 試作：リバーシの「はさんで返す」だけで解く詰めパズル＋ひとことストーリー（大人向けの絵柄） */
+const D=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const LIGHT=`<svg viewBox="0 0 40 40"><path d="M20 6 C26 14 29 19 29 24 A9 9 0 0 1 11 24 C11 19 14 14 20 6Z" fill="none" stroke="#b08a3e" stroke-width="2.2"/><path d="M20 17 C23 21 24 23 24 26 A4 4 0 0 1 16 26 C16 23 17 21 20 17Z" fill="#d8b46a"/></svg>`;
+const FEATHER=`<svg viewBox="0 0 40 40"><path d="M28 7 C16 10 11 20 12 33 M12 33 L10 36 M14 26 L22 22 M13 20 L20 15 M17 14 L24 10" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+/* 盤面はスクリプトで全手を試し、正解の1手め（複数手なら手順）が1つだけになるよう選んでいる */
+const STAGES=[
+{
+"k1": "兎",
+"name": "兎",
+"b": "OXXX. XXOX. .XXXO XX.XX OXXX.",
+"type": "flip",
+"k": 7,
+"say": "灯ではさめば、鴉は返る。いちばん多く返せる一手を。",
+"clear": "兎の灯がともった。"
+},
+{
+"k1": "熊",
+"name": "熊",
+"b": "...O. .XOX. .XOX. .XXX. .OX..",
+"type": "clear",
+"moves": 2,
+"say": "一度で多く返すより、次の足場を作る一手だ。",
+"clear": "熊の灯がともった。"
+},
+{
+"k1": "猫",
+"name": "猫",
+"b": ".XXO. XX.XX XXXXX OX.XX OXX.O",
+"type": "flip",
+"k": 7,
+"say": "六羽までは誰でも返せる。七羽目を探して。",
+"clear": "猫の灯がともった。"
+},
+{
+"k1": "梟",
+"name": "梟",
+"b": "..... OXXX. XOOXX .XXXO .....",
+"type": "clear",
+"moves": 2,
+"say": "欲張った手ほど、あとで詰まる。……ほう、試してみるがよい。",
+"clear": "梟の灯がともった。"
+},
+{
+"k1": "狐",
+"name": "狐",
+"b": ".XXXO. XX..XO X.XOX. XXOXX. XXX.X. O....O",
+"type": "flip",
+"k": 11,
+"say": "盤が広がった。数え漏らすと、鴉に笑われるよ。",
+"clear": "狐の灯がともった。"
+},
+{
+"k1": "鼬",
+"name": "鼬",
+"b": ".O... .XXX. .XOX. .XOX. ...O.",
+"type": "clear",
+"moves": 2,
+"say": "真ん中の列は、最後まで残しておけ。",
+"clear": "鼬の灯がともった。"
+},
+{
+"k1": "雀",
+"name": "雀",
+"b": ".XXXO OXXX. X.XXX XXXXX .OX.O",
+"type": "flip",
+"k": 7,
+"say": "どこも同じに見える？ 一羽ぶんの差を、数えて。",
+"clear": "雀の灯がともった。"
+},
+{
+"k1": "狼",
+"name": "狼",
+"b": ".O..XO .XX..O .XOOX. .XOXOO .XX... ......",
+"type": "clear",
+"moves": 2,
+"say": "群れは端から崩す。どこから噛みつくか、決めろ。",
+"clear": "狼の灯がともった。"
+},
+{
+"k1": "鶴",
+"name": "鶴",
+"b": "O..... .XXXXO OOXOO. OXXXX. OXXXX. ..O...",
+"type": "flip",
+"k": 6,
+"say": "上から見下ろせば、六つの筋が通る場所がある。",
+"clear": "鶴の灯がともった。"
+},
+{
+"k1": "鹿",
+"name": "鹿",
+"b": ".O... OXX.X .XOXX OXXX. .....",
+"type": "clear",
+"moves": 3,
+"say": "三手。急がず、順番を読んで。",
+"clear": "鹿の灯がともった。"
+},
+{
+"k1": "猪",
+"name": "猪",
+"b": "..O.O. ..XXX. ..XOX. ..OOX. OXXX.. ......",
+"type": "clear",
+"moves": 2,
+"say": "まっすぐ突っ込むのは、二手めでいい。",
+"clear": "猪の灯がともった。"
+},
+{
+"k1": "亀",
+"name": "亀",
+"b": "O.O... .XXOX. .XXXXX OXXXX. OXXXX. OO.XO.",
+"type": "flip",
+"k": 6,
+"say": "ゆっくり数えればいい。端の一手が、いちばん多い。",
+"clear": "亀の灯がともった。"
+},
+{
+"k1": "狸",
+"name": "狸",
+"b": "..... OX.XO X.OXO .XXXX ...O.",
+"type": "clear",
+"moves": 3,
+"say": "化かされるなよ。目立つ手は、だいたい罠だ。",
+"clear": "狸の灯がともった。"
+},
+{
+"k1": "鷹",
+"name": "鷹",
+"b": "O..O.. ..X.X. .XXXX. .XOOO. .XOO.. .OX...",
+"type": "clear",
+"moves": 3,
+"say": "遠くの一羽から狙え。近くは、あとで勝手に崩れる。",
+"clear": "鷹の灯がともった。"
+},
+{
+"k1": "猿",
+"name": "猿",
+"b": "...... .OXXX. .XOXXO .XXOX. .X.XXO O.....",
+"type": "clear",
+"moves": 3,
+"say": "ここまで来たか。最後の手前、気を抜くなよ。",
+"clear": "猿の灯がともった。"
+},
+{
+"k1": "鴉",
+"name": "鴉の長",
+"boss": true,
+"b": "..XO.. .X.XOO .XOOX. .XOXX. .XX.X. ...O..",
+"type": "clear",
+"moves": 3,
+"say": "灯など、すぐまた奪ってやる。三手で崩せるものならな。",
+"clear": "鴉の長が、夜の向こうへ去っていった。"
+}
+];
+
+const $=id=>document.getElementById(id);
+let st=0,N=5,board=[],used=0,busy=false,coins=0,hints=0,saved=[],stageCoins=0;
+
+/* ---------- 音 ---------- */
+let ac=null;
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return ac}
+function tone(f,t=0,d=.18,type="sine",v=.14){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const s=a.currentTime+t;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.008);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(a.destination);o.start(s);o.stop(s+d+.02)}
+const PENTA=[0,2,4,7,9];
+const sPlace=()=>{tone(196,0,.12,"triangle",.12)};
+const sFlip=n=>{const o=Math.floor(n/5),st=PENTA[n%5];const f=440*Math.pow(2,(st+12*o)/12);tone(f,0,.35,"sine",.12);tone(f*3,0,.12,"sine",.03)};
+const sWin=()=>[0,4,7,12,16].forEach((s,i)=>tone(392*Math.pow(2,s/12),i*.11,.6,"sine",.12));
+const sBad=()=>{tone(110,0,.45,"triangle",.14);tone(104,.05,.45,"triangle",.1)};
+const sNo=()=>tone(90,0,.08,"triangle",.1);
+
+/* ---------- ルール ---------- */
+function flipsAt(b,i){if(b[i]!==".")return[];const r=i/N|0,c=i%N,out=[];for(const[dr,dc]of D){let rr=r+dr,cc=c+dc,t=[];while(rr>=0&&rr<N&&cc>=0&&cc<N&&b[rr*N+cc]==="X"){t.push(rr*N+cc);rr+=dr;cc+=dc}if(t.length&&rr>=0&&rr<N&&cc>=0&&cc<N&&b[rr*N+cc]==="O")out.push(...t)}return out.sort((a,b)=>dist(i,a)-dist(i,b))}
+const dist=(a,b)=>Math.max(Math.abs((a/N|0)-(b/N|0)),Math.abs(a%N-b%N));
+const legal=b=>[...b.keys()].filter(i=>flipsAt(b,i).length);
+function playB(b,i){const f=flipsAt(b,i),n=b.slice();n[i]="O";f.forEach(j=>n[j]="O");return n}
+function canClear(b,m){if(!b.includes("X"))return true;if(m<=0)return false;return legal(b).some(i=>canClear(playB(b,i),m-1))}
+
+/* ---------- 画面 ---------- */
+function buildBoard(){const el=$("board");el.style.setProperty("--n",N);el.style.setProperty("--cs",`min(${(84/N).toFixed(2)}vw,${Math.floor(370/N)}px)`);el.innerHTML="";for(let i=0;i<N*N;i++){const c=document.createElement("div");c.className="cell";c.onclick=()=>tap(i);el.appendChild(c)}}
+function discHTML(side){return `<div class="disc ${side==="X"?"x":""}"><div class="side o">${LIGHT}</div><div class="side x">${FEATHER}</div></div>`}
+function render(){[...$("board").children].forEach((c,i)=>{c.classList.remove("hint");c.innerHTML=board[i]==="."?"":discHTML(board[i])})}
+const cellEl=i=>$("board").children[i];
+function sky(){const r=saved.length/STAGES.length;$("dawn").style.opacity=(r*.85).toFixed(2);$("starsBg").style.opacity=(1-r).toFixed(2)}
+function renderSlots(){sky();$("slots").innerHTML=STAGES.map((s,i)=>`<div class="slot ${saved.includes(i)?"on":""}" title="${s.k1}"></div>`).join("")}
+function setCoins(){$("coinN").textContent=coins}
+function movesText(){const s=STAGES[st];$("moves").textContent=s.type==="clear"?`残り ${s.moves-used} 手`:"";}
+const parse=s=>s.split(/\s+/).join("").split("");
+
+const kan=n=>{const d="〇一二三四五六七八九";return n<=10?(n===10?"十":d[n]):(n<20?"十"+d[n-10]:d[n/10|0]+"十"+(n%10?d[n%10]:""))};
+/* ---------- 保存と計測 ---------- */
+const SAVE_KEY="akari_v1";
+function loadSave(){try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||"{}");return{stars:o.stars||{},coins:o.coins||0}}catch(e){return{stars:{},coins:0}}}
+function writeSave(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:SAVE.stars,coins}))}catch(e){}}
+const SAVE=loadSave();
+function ev(name,params){try{if(typeof gtag==="function")gtag("event",name,params||{})}catch(e){}}
+let fails=0;
+function loadStage(i,silent){
+ st=i;fails=0;if(!silent)ev("stage_start",{stage:i+1});const s=STAGES[i];board=parse(s.b);N=Math.round(Math.sqrt(board.length));used=0;busy=false;stageCoins=0;hints=0;
+ $("stageLbl").innerHTML=s.boss?`終幕 <b>鴉の長</b>`:`其の <b>${kan(i+1)}</b>`;
+ const w=$("who");w.textContent=s.k1;w.className="crest serif"+(s.boss?" crow":"");
+ $("say").innerHTML=`<span class="nm">${s.name}</span>${s.say}`;
+ $("goal").innerHTML=s.type==="flip"?`1手で <b>${s.k}羽</b> 返せ`:`<b>${s.moves}手</b>以内に 鴉をすべて返せ`;
+ buildBoard();render();movesText();renderSlots();
+}
+function retry(){const s=STAGES[st];board=parse(s.b);used=0;busy=false;render();movesText()}
+
+function hintMove(){const s=STAGES[st];const L=legal(board);
+ if(s.type==="flip"){let best=L[0];for(const i of L)if(flipsAt(board,i).length>flipsAt(board,best).length)best=i;return best}
+ return L.find(i=>canClear(playB(board,i),s.moves-used-1))}
+function showHint(){if(busy)return;const m=hintMove();if(m==null){$("say").innerHTML=`<span class="nm">${STAGES[st].name}</span>この形からは届かない。<b>やりなおす</b>を。`;return}hints++;cellEl(m).classList.add("hint")}
+
+async function tap(i){
+ if(busy)return;const s=STAGES[st];const f=flipsAt(board,i);
+ if(!f.length){const c=cellEl(i);c.classList.remove("no");void c.offsetWidth;c.classList.add("no");sNo();return}
+ busy=true;[...$("board").children].forEach(c=>c.classList.remove("hint"));audio();used++;
+ board[i]="O";const c=cellEl(i);c.innerHTML=discHTML("O");c.firstChild.classList.add("pop");sPlace();
+ await wait(200);
+ for(let k=0;k<f.length;k++){
+  const j=f[k];board[j]="O";cellEl(j).firstChild.classList.remove("x");
+  const add=10*(k+1);coins+=add;stageCoins+=add;setCoins();
+  sFlip(k);floatAt(j,`+${add}`);if(k>=1)showCombo(k+1);sparks(j,5+k*2);
+  await wait(Math.max(80,160-k*10));
+ }
+ movesText();await wait(380);
+ const left=board.filter(x=>x==="X").length;let win=false,lose=false;
+ if(s.type==="flip"){if(f.length>=s.k)win=true;else lose=true}
+ else{if(left===0)win=true;else if(used>=s.moves||!legal(board).length)lose=true}
+ if(win)clear();else if(lose)fail();else busy=false;
+}
+
+function fail(){
+ fails++;ev("stage_fail",{stage:st+1,fails});sBad();const l=$("laugh");l.classList.remove("on");void l.offsetWidth;l.classList.add("on");
+ const s=STAGES[st];$("say").innerHTML=`<span class="nm">${s.name}</span>`+(s.type==="flip"?`足りない。もっと多く返せる一手がある。`:`鴉が残った。一手めから見直そう。`);
+ setTimeout(()=>{l.classList.remove("on");retry()},1400);
+}
+function clear(){
+ const s=STAGES[st];sWin();goldRain();
+ const star=hints===0?3:hints===1?2:1,bonus=star*50;coins+=bonus;setCoins();
+ if(!saved.includes(st))saved.push(st);renderSlots();
+ SAVE.stars[st]=Math.max(SAVE.stars[st]||0,star);writeSave();ev("stage_clear",{stage:st+1,stars:star,hints,fails});
+ $("stars").innerHTML="★".repeat(star)+`<span class="off">${"★".repeat(3-star)}</span>`;
+ $("saved").textContent=s.k1;$("clearTxt").innerHTML=`${s.clear}<br><span style="font-size:13px;color:var(--muted)">獲得 ${stageCoins+bonus}（ヒントなしボーナス込み）</span>`;
+ setTimeout(()=>$("clearOv").classList.add("on"),550);
+}
+
+/* ---------- 演出 ---------- */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function cellCenter(i){const r=cellEl(i).getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
+function floatAt(i,txt){const p=cellCenter(i);const e=document.createElement("div");e.className="float";e.textContent=txt;e.style.left=p.x+"px";e.style.top=(p.y-12)+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
+function showCombo(n){const c=$("combo");c.textContent=`${n} 連`;c.classList.remove("on");void c.offsetWidth;c.classList.add("on");clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove("on"),900)}
+const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=0;
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener("resize",resize);resize();
+function sparks(i,n){const p=cellCenter(i);for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*3.5;parts.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,g:.08,life:35+Math.random()*25,r:1+Math.random()*2})}loop()}
+function goldRain(){for(let k=0;k<120;k++){parts.push({x:Math.random()*innerWidth,y:-10-Math.random()*innerHeight*.5,vx:(Math.random()-.5)*.6,vy:1+Math.random()*2.5,g:.02,life:160+Math.random()*80,r:1+Math.random()*2.2})}loop()}
+function loop(){if(raf)return;const step=()=>{cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.life>0);for(const p of parts){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.life--;const a=Math.min(1,p.life/30);cx.fillStyle=`rgba(244,220,156,${a})`;cx.shadowColor="rgba(244,220,156,.9)";cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}cx.shadowBlur=0;if(parts.length)raf=requestAnimationFrame(step);else{raf=0;cx.clearRect(0,0,innerWidth,innerHeight)}};raf=requestAnimationFrame(step)}
+
+/* ---------- ボタン ---------- */
+function firstOpen(){for(let i=0;i<STAGES.length;i++)if(!SAVE.stars[i])return i;return 0}
+function unlocked(i){return i===0||!!SAVE.stars[i-1]||!!SAVE.stars[i]}
+function openSel(){$("selG").innerHTML=STAGES.map((s,i)=>{const sv=SAVE.stars[i]||0;return `<button class="${sv?"done":""}" data-i="${i}" ${unlocked(i)?"":"disabled"}>${s.boss?"終":kan(i+1)}<small>${sv?"★".repeat(sv):"&nbsp;"}</small></button>`}).join("");$("selOv").classList.add("on")}
+$("selG").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;audio();$("selOv").classList.remove("on");$("titleOv").classList.remove("on");loadStage(+b.dataset.i)};
+$("selBtn").onclick=()=>{if(!busy)openSel()};$("titleSel").onclick=openSel;$("selClose").onclick=()=>$("selOv").classList.remove("on");
+$("startBtn").onclick=()=>{audio();$("titleOv").classList.remove("on");ev("stage_start",{stage:st+1})};
+$("hintBtn").onclick=()=>{ev("hint",{stage:st+1});showHint()};
+$("resetBtn").onclick=()=>{if(!busy)retry()};
+$("nextBtn").onclick=()=>{$("clearOv").classList.remove("on");if(st+1<STAGES.length)loadStage(st+1);else{$("endAll").textContent=STAGES.map(s=>s.boss?"明":s.k1).join("");$("endTxt").innerHTML=`すべての灯が村にもどり、長い夜が明けた。<br>獲得 ${coins}`;$("endOv").classList.add("on");goldRain();sWin();ev("game_complete",{coins})}};
+$("againBtn").onclick=()=>{$("endOv").classList.remove("on");openSel()};
+coins=SAVE.coins;setCoins();saved=Object.keys(SAVE.stars).map(Number);
+if(saved.length){$("startBtn").textContent="つづきから";$("titleSel").hidden=false}
+loadStage(firstOpen(),true);
+</script>
+</body>
+</html>
