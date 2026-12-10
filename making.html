@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別解のない詰めパズルの作り方｜灯をとりもどせ</title>
+<meta name="description" content="「灯をとりもどせ」の全16面を、どうやって別解のない詰めパズルにしたか。全探索での確かめ方、盤面の探し方、罠の入れ方と、面ごとの手順の数をまとめました。">
+<link rel="canonical" href="https://ishiworks.net/akari/making.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d1220">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ishiworks.net/akari/making.html">
+<meta property="og:title" content="別解のない詰めパズルの作り方｜灯をとりもどせ">
+<meta property="og:description" content="「灯をとりもどせ」の全16面を、どうやって別解のない詰めパズルにしたか。全探索での確かめ方、盤面の探し方、罠の入れ方と、面ごとの手順の数をまとめました。">
+<meta property="og:image" content="https://ishiworks.net/akari/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#0d1220;color:#e9e1cf;font:16px/1.9 "Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}a{color:#f4dc9c}h1{font:600 30px/1.35 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:#f4dc9c;letter-spacing:.06em;margin:12px 0 18px}
+h2{font-size:20px;margin:36px 0 8px;border-bottom:1px solid rgba(216,180,106,.3);padding-bottom:4px;color:#f4dc9c}h3{font-size:17px;margin:22px 0 4px}p,li{color:#d9d1bd}.back{font-size:14px}.lead{font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}th,td{border-bottom:1px solid rgba(216,180,106,.2);padding:7px 6px;text-align:left}th{color:#d8b46a}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tw{overflow-x:auto}
+.note{font-size:13px;color:#9a937f}.cta{display:inline-block;background:linear-gradient(180deg,#f4dc9c,#d8b46a);color:#0d1220;text-decoration:none;font-weight:700;border-radius:4px;padding:10px 26px;margin:8px 0}
+nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid rgba(216,180,106,.3)}code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "灯をとりもどせ", "item": "https://ishiworks.net/akari/"}, {"@type": "ListItem", "position": 2, "name": "別解のない詰めパズルの作り方", "item": "https://ishiworks.net/akari/making.html"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){try{var k="iw_notrack",q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem(k,"1");if(/[?&]notrack=0/.test(q))localStorage.removeItem(k);if(location.hostname!=="ishiworks.net"||localStorage.getItem(k)==="1")window["ga-disable-G-WRWCQLC3NX"]=true}catch(e){}})();gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<p class="back"><a href="./">← 灯をとりもどせ（ゲーム）</a></p>
+<h1>別解のない詰めパズルの作り方</h1>
+<p class="lead">詰めパズルでいちばん困るのは「別解」です。作者が用意した答えとは別の解き方があると、パズルとしての面白さが崩れます。「灯をとりもどせ」では、全16面とも、プログラムで全部の手順を試し、答えが1つに決まる盤面だけを採用しました。そのやり方と、面ごとの数字をまとめます。</p>
+<p><a class="cta" href="./">ゲームで遊ぶ</a></p>
+
+<h2>1. 盤面に求めた3つの条件</h2>
+<ol>
+<li><b>正解の一手めが1つだけ：</b>1手めで置けるマスのうち、クリアにつながるのは1マスだけ。</li>
+<li><b>手数ぴったり：</b>「3手で」の面は、2手以下では解けない。</li>
+<li><b>欲張りが罠になる：</b>2手・3手の面は、その時点でいちばん多く返せる手を選ぶと解けない（一部の面）。1手の面は、いちばん多い手と2番目の手の差を1羽にして、数え漏れを許さない。</li>
+</ol>
+
+<h2>2. 全部の手順を試す</h2>
+<p>このパズルは相手が打ち返さないので、確かめるのは自分の手順だけです。置けるマスを全部試し、それぞれの盤面からまた全部試す、を手数ぶんくり返します。6×6で置ける場所が17か所ある終幕でも、3手までの手順は3,167通りしかありません。コンピューターなら一瞬です。</p>
+
+<h2>3. 盤面の探し方</h2>
+<p>条件を満たす盤面を、手作業で見つけるのは大変です。そこで「山登り法」という方法を使いました。</p>
+<ol>
+<li>ランダムに石を並べた盤面から始める。</li>
+<li>1〜2マスを、空き・灯・鴉のどれかにランダムに変える。</li>
+<li>条件にどれだけ近いかを点数にして、点が下がらなければ変更を採用する。</li>
+<li>これを数千回くり返し、条件をすべて満たした盤面を候補にする。</li>
+</ol>
+<p>点数には、置ける場所の多さ（迷いやすさ）、鴉の数、罠があるかどうかを入れています。最初の試作では、やさしすぎる面（置ける場所が1つしかない面など）がありました。そうした面は外し、置ける場所が多く、2番目の手が正解に近い面を選び直しています。</p>
+
+<h2>4. 面ごとの数字</h2>
+<div class="tw"><table>
+<tr><th>面</th><th>仲間</th><th>盤</th><th>お題</th><th>1手めに置ける場所</th><th>試した手順</th><th>多く返せる手（1位 / 2位）</th></tr>
+<tr><td>其の一</td><td>兎</td><td>5×5</td><td>1手で7羽</td><td class="n">5</td><td class="n">5</td><td class="n">7 / 6</td></tr>
+<tr><td>其の二</td><td>熊</td><td>5×5</td><td>2手</td><td class="n">12</td><td class="n">114</td><td class="n">4 / 3</td></tr>
+<tr><td>其の三</td><td>猫</td><td>5×5</td><td>1手で7羽</td><td class="n">5</td><td class="n">5</td><td class="n">7 / 6</td></tr>
+<tr><td>其の四</td><td>梟</td><td>5×5</td><td>2手</td><td class="n">12</td><td class="n">114</td><td class="n">4 / 4</td></tr>
+<tr><td>其の五</td><td>狐</td><td>6×6</td><td>1手で11羽</td><td class="n">12</td><td class="n">12</td><td class="n">11 / 4</td></tr>
+<tr><td>其の六</td><td>鼬</td><td>5×5</td><td>2手</td><td class="n">13</td><td class="n">136</td><td class="n">3 / 3</td></tr>
+<tr><td>其の七</td><td>雀</td><td>5×5</td><td>1手で7羽</td><td class="n">5</td><td class="n">5</td><td class="n">7 / 6</td></tr>
+<tr><td>其の八</td><td>狼</td><td>6×6</td><td>2手</td><td class="n">15</td><td class="n">190</td><td class="n">7 / 1</td></tr>
+<tr><td>其の九</td><td>鶴</td><td>6×6</td><td>1手で6羽</td><td class="n">14</td><td class="n">14</td><td class="n">6 / 5</td></tr>
+<tr><td>其の十</td><td>鹿</td><td>5×5</td><td>3手</td><td class="n">11</td><td class="n">525</td><td class="n">5 / 3</td></tr>
+<tr><td>其の十一</td><td>猪</td><td>6×6</td><td>2手</td><td class="n">16</td><td class="n">216</td><td class="n">6 / 3</td></tr>
+<tr><td>其の十二</td><td>亀</td><td>6×6</td><td>1手で6羽</td><td class="n">11</td><td class="n">11</td><td class="n">6 / 5</td></tr>
+<tr><td>其の十三</td><td>狸</td><td>5×5</td><td>3手</td><td class="n">11</td><td class="n">699</td><td class="n">3 / 2</td></tr>
+<tr><td>其の十四</td><td>鷹</td><td>6×6</td><td>3手</td><td class="n">14</td><td class="n">1,498</td><td class="n">4 / 3</td></tr>
+<tr><td>其の十五</td><td>猿</td><td>6×6</td><td>3手</td><td class="n">15</td><td class="n">2,313</td><td class="n">4 / 4</td></tr>
+<tr><td>終幕</td><td>鴉の長</td><td>6×6</td><td>3手</td><td class="n">17</td><td class="n">3,167</td><td class="n">3 / 3</td></tr>
+</table></div>
+<p class="note">「試した手順」は、お題の手数までに打てる手順の数（途中でクリアした手順も含む）。この中で、クリアにつながる一手めはどの面も1つだけです（其の十三は、一手めが同じで二手め以降が2通り）。「多く返せる手」は、1手めで返せる羽数の1位と2位。</p>
+
+<h2>5. ゲームの中のヒント</h2>
+<p>ヒントも同じ仕組みで動いています。ヒントを押すと、いまの盤面から残りの手数でクリアできる一手を、その場で全部の手順を試して探し、そのマスを光らせます。正解からはずれた盤面では、もう届かないことも分かるので、「やりなおす」を勧めます。</p>
+
+<h2>6. これから</h2>
+<p>同じ方法で、面はいくらでも作れます。遊ばれ方を見ながら、新しい仕掛け（2回はさまないと返らない石など）を入れた章を足していく予定です。</p>
+<nav class="links"><a href="./">灯をとりもどせ（ゲーム）</a><a href="about.html">遊び方と仕組み</a><a href="making.html">別解のない詰めパズルの作り方</a><a href="/">ishiworks.net トップ</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">運営者・お問い合わせ</a></nav>
+<p class="note">© 2026 ishi-works</p>
+</main>
+</body>
+</html>

@@ -16,8 +16,10 @@
 <link rel="canonical" href="https://ishiworks.net/akari/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "灯をとりもどせ", "url": "https://ishiworks.net/akari/", "description": "鴉をはさんで返し、夜の村に灯を取り戻す詰めパズル。リバーシの「はさんで返す」だけで解く、1問30秒・全16面。", "applicationCategory": "GameApplication", "genre": "パズル", "operatingSystem": "Any", "inLanguage": "ja", "image": "https://ishiworks.net/akari/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Organization", "name": "ishiworks.net"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){try{var k="iw_notrack",q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem(k,"1");if(/[?&]notrack=0/.test(q))localStorage.removeItem(k);if(location.hostname!=="ishiworks.net"||localStorage.getItem(k)==="1")window["ga-disable-G-WRWCQLC3NX"]=true}catch(e){}})();gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
 <style>
 :root{--night:#0d1220;--night2:#18203a;--ink:#e9e1cf;--muted:#9a937f;--gold:#d8b46a;--gold2:#f4dc9c;--ivory:#f3ead7;--lac:#16151c;--board:#1c2a2a;--cell:#22332f;--bad:#c8564b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -95,6 +97,7 @@ button.main{background:linear-gradient(180deg,var(--gold2),var(--gold));color:va
 .sel button small{font-size:9px;letter-spacing:1px;color:var(--gold2);font-family:system-ui}
 .sel button.done{background:radial-gradient(circle at 35% 30%,rgba(244,220,156,.3),rgba(216,180,106,.12));border-color:var(--gold)}
 .sel button:disabled{opacity:.3;cursor:default}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12px;margin-top:18px}.foot a{color:var(--muted)}
 .moves{font-size:12px;letter-spacing:.2em;text-align:center;color:var(--muted);min-height:16px}
 </style>
 </head>
@@ -107,6 +110,7 @@ button.main{background:linear-gradient(180deg,var(--gold2),var(--gold));color:va
   <div class="boardwrap"><div class="combo serif" id="combo"></div><div class="board" id="board"></div></div>
   <div class="moves" id="moves"></div>
   <div class="btns"><button id="hintBtn">ヒント</button><button id="resetBtn">やりなおす</button><button id="selBtn">面をえらぶ</button></div>
+  <nav class="foot"><a href="about.html">遊び方と仕組み</a><a href="making.html">作り方</a><a href="/">ishiworks.net</a><a href="/privacy.html">プライバシー</a></nav>
 </div>
 
 <div class="ov on" id="titleOv"><div class="panel">
